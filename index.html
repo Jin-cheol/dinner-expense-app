@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>회식비 산출</title>
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+    <style id="auth-styles">
+      #auth-gate {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex; align-items: center; justify-content: center;
+        z-index: 99999;
+      }
+      .auth-box {
+        background: white; border-radius: 16px; padding: 40px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        text-align: center; max-width: 360px; width: 90%;
+      }
+      .auth-box h1 { margin: 0 0 8px; font-size: 24px; color: #1a1a2e; }
+      .auth-box p { margin: 0 0 24px; color: #666; font-size: 14px; }
+      .auth-box input {
+        width: 100%; padding: 14px 16px; border: 2px solid #e0e0e0;
+        border-radius: 10px; font-size: 18px; text-align: center;
+        letter-spacing: 4px; outline: none; box-sizing: border-box;
+        transition: border-color 0.2s;
+      }
+      .auth-box input:focus { border-color: #667eea; }
+      .auth-box button {
+        width: 100%; margin-top: 16px; padding: 14px;
+        background: #667eea; color: white; border: none;
+        border-radius: 10px; font-size: 16px; font-weight: 600;
+        cursor: pointer; transition: background 0.2s;
+      }
+      .auth-box button:hover { background: #5a6fd6; }
+      .auth-error { color: #e53e3e; font-size: 13px; margin-top: 12px; display: none; }
+    </style>
+    <link rel="icon" href="/dinner-expense-app/favicon.ico" />
+  </head>
+  <body>
+    <div id="auth-gate">
+      <div class="auth-box">
+        <h1>회식비 산출</h1>
+        <p>비밀번호를 입력하세요</p>
+        <input type="password" id="auth-pw" placeholder="비밀번호" maxlength="20" autofocus />
+        <button onclick="checkAuth()">입장</button>
+        <div class="auth-error" id="auth-error">비밀번호가 틀렸습니다</div>
+      </div>
+    </div>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script>
+      function checkAuth() {
+        var pw = document.getElementById('auth-pw').value;
+        if (pw === '21077421') {
+          sessionStorage.setItem('auth', '1');
+          document.getElementById('auth-gate').style.display = 'none';
+        } else {
+          document.getElementById('auth-error').style.display = 'block';
+          document.getElementById('auth-pw').value = '';
+          document.getElementById('auth-pw').focus();
+        }
+      }
+      document.getElementById('auth-pw').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') checkAuth();
+      });
+      if (sessionStorage.getItem('auth') === '1') {
+        document.getElementById('auth-gate').style.display = 'none';
+      }
+    </script>
+    <script src="/dinner-expense-app/_expo/static/js/web/entry-09257a267c4f19654f4e355449aad662.js" defer></script>
+  </body>
+</html>
